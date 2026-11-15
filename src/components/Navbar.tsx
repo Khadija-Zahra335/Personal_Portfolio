@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useContent } from "@/components/ContentProvider";
 
 export default function Navbar() {
@@ -21,33 +22,37 @@ export default function Navbar() {
   return (
     <div className="sticky top-6 z-50 w-full px-4">
       <nav className="container-site rounded-[32px] border border-highlight/10 bg-fgc/50 px-6 py-3 backdrop-blur-lg">
-        <div className="flex items-center justify-between gap-10">
+        <div className="flex items-center justify-between gap-6">
           <Logo />
 
-          {/* Desktop links */}
-          <div className="hidden items-center gap-8 lg:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="group relative text-sm font-medium text-white transition-opacity hover:opacity-80"
-              >
-                {link.label}
-                <span className="absolute bottom-0 left-0 h-px w-0 bg-white transition-all duration-500 ease-in-out group-hover:w-full" />
-              </a>
-            ))}
-          </div>
+          <div className="flex items-center gap-3 lg:gap-8">
+            {/* Desktop links */}
+            <div className="hidden items-center gap-8 lg:flex">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="group relative text-sm font-medium text-white transition-opacity hover:opacity-80"
+                >
+                  {link.label}
+                  <span className="absolute bottom-0 left-0 h-px w-0 bg-white transition-all duration-500 ease-in-out group-hover:w-full" />
+                </a>
+              ))}
+            </div>
 
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="cursor-pointer text-white lg:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
+            <ThemeToggle />
+
+            {/* Mobile toggle */}
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="cursor-pointer text-white lg:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+            >
+              {open ? <X className="size-6" /> : <Menu className="size-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}

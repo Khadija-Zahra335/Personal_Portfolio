@@ -8,7 +8,6 @@ import TechStack from "@/components/TechStack";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import PaletteSwitcher from "@/components/PaletteSwitcher";
 import ContentProvider from "@/components/ContentProvider";
 import { fetchContent } from "@/lib/content";
 
@@ -44,9 +43,7 @@ export default async function Home() {
           <Divider />
           <Contact />
         </main>
-
         <Footer />
-        <PaletteSwitcher />
       </div>
     </ContentProvider>
   );

@@ -9,7 +9,7 @@ const LANYARD =
   "repeating-linear-gradient(45deg, var(--color-highlight) 0 6px, color-mix(in oklab, var(--color-highlight) 55%, black) 6px 12px)";
 
 const HOLO =
-  "linear-gradient(115deg, transparent 20%, rgba(255,138,244,0.2) 35%, rgba(138,247,255,0.25) 45%, rgba(255,245,154,0.2) 55%, transparent 70%)";
+  "linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.08) 42%, color-mix(in oklab, var(--color-highlight) 22%, transparent) 50%, rgba(255,255,255,0.08) 58%, transparent 70%)";
 
 const BAR = "color-mix(in oklab, var(--color-text) 85%, transparent)";
 const BARCODE = `repeating-linear-gradient(90deg, ${BAR} 0 2px, transparent 2px 4px, ${BAR} 4px 5px, transparent 5px 8px, ${BAR} 8px 11px, transparent 11px 12px, ${BAR} 12px 13px, transparent 13px 16px)`;
